@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热烈的瓦弟 | 章赐宏</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fafaf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e;
+        }
+
+        .glass {
+            background: rgba(250, 250, 249, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* 文章正文样式 */
+        .prose h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1c1917;
+            scroll-margin-top: 6rem;
+        }
+        .prose h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            color: #292524;
+        }
+        .prose p {
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+            color: #44403c;
+        }
+        .prose blockquote {
+            border-left: 3px solid #f59e0b;
+            padding-left: 1.25rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #57534e;
+        }
+        .prose img {
+            border-radius: 0.75rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
+        }
+        .prose strong {
+            color: #1c1917;
+            font-weight: 600;
+        }
+        .prose hr {
+            border: none;
+            border-top: 1px solid #e7e5e4;
+            margin: 2.5rem 0;
+        }
+        .prose em {
+            font-style: italic;
+        }
+
+        /* 图片放大 */
+        .img-zoom {
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+        .img-zoom:hover {
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body class="bg-warm-50 text-warm-900 antialiased selection:bg-amber-500/20 selection:text-warm-900">
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-sm font-medium tracking-tight hover:text-amber-600 transition-colors flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                CZ.
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-warm-800/80">
+                <a href="index.html#about" class="hover:text-warm-900 transition-colors">关于</a>
+                <a href="index.html#projects" class="hover:text-warm-900 transition-colors">作品</a>
+                <a href="index.html#essays" class="hover:text-warm-900 transition-colors">随笔</a>
+                <a href="index.html#contact" class="hover:text-warm-900 transition-colors">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 文章头部 -->
+    <header class="pt-32 pb-16 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="fade-up">
+                <div class="flex items-center gap-3 text-xs text-stone-500 mb-6">
+                    <span class="font-mono text-amber-600 tracking-widest uppercase">Essay</span>
+                    <span class="w-1 h-1 rounded-full bg-stone-300"></span>
+                    <span>2025 年 9 月 — 2026 年 6 月</span>
+                    <span class="w-1 h-1 rounded-full bg-stone-300"></span>
+                    <span class="px-2 py-0.5 rounded-full bg-warm-100 border border-warm-200">宿舍生活</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">
+                    热烈的瓦弟
+                </h1>
+                <p class="text-lg text-stone-500 leading-relaxed">
+                    一个关于大学室友、游戏、卫生与边界感的故事。
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 文章正文 -->
+    <article class="px-6 pb-24">
+        <div class="max-w-3xl mx-auto">
+            <div class="fade-up delay-100 prose">
+
+                <h2>一、刚刚开学</h2>
+                <p>
+                    去年 9 月 1 日，我带着极其热烈又不安的情绪来到学校。那时候想着要和舍友打好关系，以便把"宿舍为家"的美好观念贯彻到底。
+                </p>
+                <p>
+                    但就在 1 号晚上，刚收拾好东西，不知道该干啥的我爬上床，打算躺着玩手机。忽然，一阵伟大的声音传来，格外神圣：
+                </p>
+                <blockquote>
+                    "A大A大，卧槽你怎么不帮我看屁股！"
+                </blockquote>
+                <p>
+                    当时有位舍友在睡觉，我就打算私聊他，让其小声一点。但实在是不知道是哪个同学在喊——即使我们宿舍只有 4 个人。最后我勇敢地发了消息。
+                </p>
+                <p>
+                    他一开始玩的游戏是《瓦罗兰特》，也刚刚好比我小一天。那就允许我们喊他<strong>瓦弟</strong>吧。
+                </p>
+
+                <img src="wadi-1.jpg" alt="宿舍初遇" class="w-full img-zoom" loading="lazy">
+
+                <p>
+                    虽说刚刚开始大学生活，一切都是那么充满神奇色彩，但似乎我已经隐隐意识到不对劲……
+                </p>
+
+                <img src="wadi-2.jpg" alt="军训时光" class="w-full img-zoom" loading="lazy">
+
+                <h2>二、军训时间</h2>
+                <p>
+                    接下来是军训。我们每天出门排队，然后训练，回到宿舍一起骂这个设置有多无聊、多摧残祖国优秀的花朵。
+                </p>
+                <p>
+                    瓦弟在军训的时候被晒红了，整个人在宿舍的灯光下，活脱脱像个猴子。
+                </p>
+                <p>
+                    军训结束了。可能是每天都太累，也可能是因为时不时就有宿舍检查，他懒得把电脑在晚上搬出来、早上七点起床后再搬回衣柜。军训的这一段缓冲，也让我把刚开学时那一点点不对劲的感觉，冲得很淡很淡。
+                </p>
+
+                <h2>三、正式大学生活</h2>
+                <p>
+                    正式开始上课后，每一天课前课后，瓦弟似乎都在和他的好朋友玩游戏（偶然得知他的朋友都在中大、北师大之类的学校）。玩游戏的时候极其热情，一个词需要念好多遍好多遍，时不时地暴怒也会让其在宿舍锤桌子大叫。我们其他三个人被他的声音挤到了角落里，开始抱团取暖，互相吐槽无奈。
+                </p>
+                <p>
+                    相信大家都知道：玩游戏，要么不玩，要么偶尔玩，要么一直玩。偶尔玩还可以接受，时间可以调整，而且对于偶尔玩游戏的人，玩与不玩似乎并不那么重要。
+                </p>
+                <p>
+                    但瓦弟，是<strong>一直玩</strong>。只要是在宿舍没睡觉，似乎就在玩游戏；要么就是出去桌游社玩桌游了。一开始我们会问一嘴为什么没回宿舍，但这个学期以来，无人过问。甚至在他没回来的晚上，我们宿舍才又恢复生机。
+                </p>
+
+                <h2>四、正确的瓦弟</h2>
+                <p>
+                    一次放假，我和舍友 A 都回家了，只有舍友 B 和瓦弟在宿舍。瓦弟在游戏中和他的队友说：
+                </p>
+                <blockquote>
+                    "他们嫌我吵，等他们去了别的宿舍就知道了。"
+                </blockquote>
+                <p>不做评价。</p>
+
+                <h2>五、认真的瓦弟</h2>
+                <p>
+                    瓦弟玩游戏的时候特别认真，你叫他他不会理你。
+                </p>
+                <p>
+                    有一次他先洗完澡，衣服洗完忘记晾。这时候我要用洗衣机，就去请他过来晾衣服。他晾完一件衣服，看到他复活了，拿着晾衣杆还有他即将要晾的衣服，回到了他的椅子上接着打游戏。死了，回来接着晾衣服；边晾衣服还要一直盯着电脑屏幕，看看他的队友玩得怎么样。复活了，同上。
+                </p>
+                <p>晾个衣服，很持久。</p>
+                <p>
+                    每每他母亲给他打电话，第一个必挂掉。如果打了第二个，就会隔很久，到每一个游戏的间隔时段接起电话，极其极其不耐烦地说："干嘛，我在打游戏。"他妈还来不及说啥，就挂掉了。有一次我听到他妈说："宝贝在干啥……和妈咪说拜拜。"
+                </p>
+
+                <h2>六、瓦弟的家庭情况</h2>
+                <p>
+                    说到他母亲，我没见过面，但是他父亲我倒是见过，说起来也是有点吓人。
+                </p>
+                <p>
+                    第二学期学期初的时候，他爸带他来学校，来到我们宿舍。我当时可以在干任何事，就是不可能在学习。他爸走进来，我看到有个人进来便抬头，看到一张类似于班主任的脸，吓我一跳。我还以为是哪个领导来慰问，或者我们班主任来视察。结果还没缓过神来，他先和我打招呼了："弟啊。"
+                </p>
+                <p>
+                    我实在不知道说啥，下意识回了句："老师好。"
+                </p>
+                <p>
+                    说完之后，瓦弟一颠一颠地拖着他的被子进来了。原来这是<strong>瓦爸</strong>……
+                </p>
+                <p>
+                    对了，他有一个在中山大学读法学的姐姐，现在在美国工作了。父母是二婚，他和他姐同父异母。刚开学的时候他给我展示过他姐在美国的照片。
+                </p>
+
+                <h2>七、堪忧的卫生</h2>
+                <p>
+                    大喊只是没办法忍受的一个方面，但卫生状况也真的是令人担忧。
+                </p>
+                <p>
+                    我自己在家玩游戏的时候，经常喜欢在旁边放一罐气泡水，玩得晚的时候就不会把台面和衣服收拾好，先放在椅子上，第二天睡醒再收拾——不然我实在是看不下去。有收拾还是好的，但瓦弟可是完全不收拾：衣服和书本放在一起，你甚至都分不出这个到底是书柜还是衣柜；键盘旁边放着刚收下来的内裤已是常态，而且必须是卡着要断网的时候才去洗澡（12 点）。好在洗完澡吹头发的时候知道得在阳台。
+                </p>
+                <p>
+                    零食外卖袋乱丢，必须攒着才舍得丢。整一条通道被他的外卖盒、零食以及各种杂七杂八的东西占了四分之三。这学期打翻了可乐，还是什么东西的，居然不去管，我们整个宿舍好像被蚂蚁入侵了，各种虫子也都来了。
+                </p>
+
+                <img src="wadi-3.jpg" alt="暴怒的舍友A" class="w-full img-zoom" loading="lazy">
+
+                <p>
+                    图片上就是我一个暴怒的舍友 A。我们每一次大扫卫生，瓦弟都视而不见，从来没有打扫过。
+                </p>
+
+                <h2>八、钥匙奇遇记</h2>
+                <p>
+                    他的钥匙在上学期末的时候不见了。他也尝试着打印钥匙，可他打印的钥匙都没办法开我们宿舍的门。那他要怎么回宿舍呢？那就只能跟在我们三个有钥匙的人屁股后面。
+                </p>
+                <p>
+                    超级无敌霹雳好笑又无语的事情来了：舍友 B 看到天天要借钥匙这么麻烦，就提议把自己的钥匙放在宿舍的门框上。瓦弟开心极了。
+                </p>
+                <p>
+                    但事情过了不到三四天吧，门框上的钥匙不见了。舍友 B 问瓦弟，钥匙呢？瓦弟说他今天没出去（当天早上和晚上我们都有课）。就这样，舍友 B 的钥匙也不见了。舍友 B 一直在整个宿舍找来找去，把洗衣机都翻了个遍。
+                </p>
+                <p>
+                    最后在瓦弟打游戏的时候，舍友 B 在他的键盘旁边找到了这把钥匙。当场质问瓦弟："这不是我的钥匙吗？"
+                </p>
+                <p>
+                    瓦弟回复："我以为是我那把打不开的。"
+                </p>
+                <p>
+                    似乎可以开脱对吧？但是舍友 B 的钥匙上面有一个蓝色的挂件……不可能挂件也是一样的吧。说完之后，瓦弟和一个没事人一样，接着玩他的游戏。
+                </p>
+
+                <h2>九、集结</h2>
+                <p>
+                    自此，中间人舍友 B 也被惹急眼了。我们开始和导员沟通，和助班沟通，反映问题、寻找解决策略。
+                </p>
+                <p>
+                    有一晚我被他大喊的声音惹急了，就打电话给导员。导员让瓦弟接电话——瓦弟还在打游戏啊，怎么有时间接导员的电话？导员直接在电话里面骂他了，我开的免提……
+                </p>
+                <p>
+                    于是瓦弟开始边打游戏，边和导员说明情况。清明之后，我、舍友 A 和瓦弟一起在院楼和导员聊天。整一个聊天的过程，瓦弟似乎丧失了语言功能，一直在说"我要换宿舍"。除此之外，我还知道他上学期挂了大学数学。
+                </p>
+
+                <h2>十、再见</h2>
+                <p>
+                    最后在助班的帮助下，他换走了。我们宿舍从 4 人变成 3 人。
+                </p>
+                <p>
+                    他在走的时候，还留了一个凌乱的桌面，和一个巨大的可乐污渍给我们收拾。我们也在他离开后的第二天做了一个宿舍大扫除——比我们刚来学校的时候干净多了，舒服多了。
+                </p>
+
+                <h2>十一、尾声</h2>
+                <p>
+                    他搬到第二个宿舍后，那个宿舍的一个同学和我说："他挺没边界感的。"
+                </p>
+                <p>我笑了笑。</p>
+                <p>"这算啥。"我心想。</p>
+
+                <hr>
+
+                <p class="text-center text-stone-400 text-sm">
+                    一切邓超！（能读懂这个谐音梗的找我领 5 米哈哈哈哈哈）
+                </p>
+
+            </div>
+        </div>
+    </article>
+
+    <!-- 底部导航 -->
+    <section class="py-16 px-6 bg-white border-t border-warm-200">
+        <div class="max-w-3xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
+            <a href="index.html#essays"
+               class="group flex items-center gap-2 text-sm text-stone-500 hover:text-amber-600 transition-colors">
+                <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                返回随笔列表
+            </a>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-stone-400">分享至</span>
+                <button onclick="copyLink()" class="w-9 h-9 rounded-full border border-warm-200 flex items-center justify-center text-stone-500 hover:border-amber-500 hover:text-amber-600 transition-all" title="复制链接">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                </button>
+                <a href="https://zhihu.com" target="_blank" rel="noopener noreferrer"
+                   class="w-9 h-9 rounded-full border border-warm-200 flex items-center justify-center text-stone-500 hover:border-amber-500 hover:text-amber-600 transition-all" title="知乎">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.168H6.283a58.104 58.104 0 01-.112 3.797h2.96c.667 0 .593 1.196.593 1.196H6.183c.234 1.203.545 2.36.933 3.465.022.06.048.116.074.173h3.783c.02-.052.04-.104.058-.157.38-1.083.682-2.21.91-3.38h3.024c-.073.894-.293 1.764-.66 2.602a6.48 6.48 0 01-.584 1.108c.102.037.206.07.312.098 1.16.293 2.21.85 3.092 1.594a.75.75 0 00.49.183.745.745 0 00.62-1.163 8.276 8.276 0 00-1.853-1.693 6.453 6.453 0 00-.966-.527 9.088 9.088 0 00.646-.84c.533-.804.908-1.68 1.142-2.622.046-.184.085-.37.115-.556h-2.788c.09-.465.17-.93.238-1.396h3.024c.667 0 .593-1.196.593-1.196h-3.452a59.295 59.295 0 01.11-3.797h4.13c.544-.006.445-1.168.445-1.168h-4.587a33.16 33.16 0 01.68-2.11c.155-.376.325-.743.508-1.1a.748.748 0 00-1.318-.707 8.266 8.266 0 00-.753 1.65 31.86 31.86 0 00-.545 1.884H9.268a31.86 31.86 0 00-.545-1.884 8.266 8.266 0 00-.753-1.65.748.748 0 00-1.318.707c.183.357.353.724.508 1.1z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 bg-warm-900 text-warm-50">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-stone-500">
+                © 2026 Ciro Zang. Stay Hungry, Stay Foolish.
+            </p>
+            <p class="text-xs text-stone-700 font-mono">
+                Built with curiosity & caffeine.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 复制成功提示 -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 px-4 py-2 bg-warm-900 text-white text-sm rounded-full opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        链接已复制到剪贴板
+    </div>
+
+    <script>
+        // ===== 导航栏滚动效果 =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('glass', 'border-warm-200');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('glass', 'border-warm-200');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // ===== 滚动渐显动画 =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // ===== 复制链接 =====
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2000);
+            });
+        }
+    </script>
+</body>
+</html>

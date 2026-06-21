@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>章赐宏 | Ciro Zang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warm: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', system-ui, sans-serif;
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fafaf9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d6d3d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a29e;
+        }
+
+        .glass {
+            background: rgba(250, 250, 249, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(28, 25, 23, 0.08);
+        }
+
+        /* 占位卡片虚线动画 */
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(245, 158, 11, 0.3); }
+            50% { border-color: rgba(245, 158, 11, 0.6); }
+        }
+        .placeholder-card {
+            animation: pulse-border 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-warm-50 text-warm-900 antialiased selection:bg-amber-500/20 selection:text-warm-900">
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-transparent">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-sm font-medium tracking-tight hover:text-amber-600 transition-colors">
+                CZ.
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-warm-800/80">
+                <a href="#about" class="hover:text-warm-900 transition-colors">关于</a>
+                <a href="#projects" class="hover:text-warm-900 transition-colors">作品</a>
+                <a href="#essays" class="hover:text-warm-900 transition-colors">随笔</a>
+                <a href="#contact" class="hover:text-warm-900 transition-colors">联系</a>
+            </div>
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 hover:bg-warm-100 rounded-lg transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-warm-200">
+            <div class="px-6 py-4 space-y-3 text-sm">
+                <a href="#about" class="block hover:text-amber-600 transition-colors">关于</a>
+                <a href="#projects" class="block hover:text-amber-600 transition-colors">作品</a>
+                <a href="#essays" class="block hover:text-amber-600 transition-colors">随笔</a>
+                <a href="#contact" class="block hover:text-amber-600 transition-colors">联系</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Canvas 粒子背景 -->
+        <canvas id="particles" class="absolute inset-0 z-0"></canvas>
+
+        <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+            <p class="fade-up font-mono text-xs md:text-sm tracking-[0.3em] uppercase text-stone-500 mb-6">
+                Stay Hungry, Stay Foolish
+            </p>
+
+            <h1 class="fade-up delay-100 text-5xl md:text-7xl font-bold tracking-tight mb-3">
+                章赐宏
+            </h1>
+
+            <p class="fade-up delay-200 text-xl md:text-2xl text-stone-500 font-light tracking-wide mb-4">
+                Ciro Zang
+            </p>
+
+            <div class="fade-up delay-200 flex items-center justify-center gap-3 text-sm text-stone-400 mb-10">
+                <span class="w-8 h-px bg-stone-300"></span>
+                <span>华南农业大学 · 大一学生</span>
+                <span class="w-8 h-px bg-stone-300"></span>
+            </div>
+
+            <div class="fade-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#projects"
+                   class="group px-8 py-3 bg-warm-900 text-warm-50 text-sm font-medium rounded-full hover:bg-amber-600 transition-all duration-300 flex items-center gap-2">
+                    查看作品
+                    <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </a>
+                <a href="#contact"
+                   class="px-8 py-3 border border-stone-300 text-sm font-medium rounded-full hover:border-amber-500 hover:text-amber-600 transition-all duration-300">
+                    联系我
+                </a>
+            </div>
+        </div>
+
+        <!-- 滚动提示 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-5 h-5 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-24 md:py-32 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="fade-up">
+                <p class="font-mono text-xs text-amber-600 tracking-widest uppercase mb-4">About</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-8">关于我</h2>
+            </div>
+
+            <div class="fade-up delay-100 grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-4 text-stone-600 leading-relaxed">
+                    <p>
+                        你好，我是章赐宏，英文名 Ciro，华南农业大学的一年级学生。
+                    </p>
+                    <p>
+                        我目前在学习与探索几个不同的领域：独立游戏开发、生物信息学数据分析，以及文字创作。我相信技术与人文的交叉点往往能产生最有趣的作品。
+                    </p>
+                    <p>
+                        这个网站是我的数字花园，用来记录学习过程中的项目与思考。虽然现在还比较空旷，但我会持续耕耘。
+                    </p>
+                </div>
+
+                <div class="fade-up delay-200">
+                    <div class="bg-white rounded-2xl p-6 border border-warm-200 hover-lift">
+                        <h3 class="text-sm font-medium text-warm-900 mb-4">目前关注</h3>
+                        <ul class="space-y-3 text-sm text-stone-600">
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                游戏开发
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                生物信息学
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                数据可视化
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                阅读与写作
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section id="projects" class="py-24 md:py-32 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="fade-up text-center mb-16">
+                <p class="font-mono text-xs text-amber-600 tracking-widest uppercase mb-4">Projects</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">作品</h2>
+                <p class="text-stone-500">游戏 · 生信数据 · 实验性项目</p>
+            </div>
+
+            <!-- 分类标签 -->
+            <div class="fade-up delay-100 flex justify-center gap-2 mb-12 flex-wrap">
+                <button class="project-tab active px-5 py-2 text-sm rounded-full border border-warm-900 bg-warm-900 text-white transition-all" data-category="all">全部</button>
+                <button class="project-tab px-5 py-2 text-sm rounded-full border border-warm-200 text-stone-600 hover:border-amber-500 hover:text-amber-600 transition-all" data-category="games">Games</button>
+                <button class="project-tab px-5 py-2 text-sm rounded-full border border-warm-200 text-stone-600 hover:border-amber-500 hover:text-amber-600 transition-all" data-category="bioinfo">Bioinformatics</button>
+                <button class="project-tab px-5 py-2 text-sm rounded-full border border-warm-200 text-stone-600 hover:border-amber-500 hover:text-amber-600 transition-all" data-category="other">Other</button>
+            </div>
+
+            <!-- 空状态占位 -->
+            <div id="projects-grid" class="fade-up delay-200 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Games 占位 -->
+                <div class="project-card group placeholder-card rounded-2xl border-2 border-dashed border-amber-500/30 p-8 text-center hover:border-amber-500/60 transition-colors" data-category="games">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-50 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-warm-900 mb-2">Games</h3>
+                    <p class="text-sm text-stone-500 mb-4">这里将展示我的独立游戏作品</p>
+                    <span class="inline-block px-3 py-1 text-xs rounded-full bg-warm-100 text-stone-500">敬请期待</span>
+                </div>
+
+                <!-- Bioinformatics 占位 -->
+                <div class="project-card group placeholder-card rounded-2xl border-2 border-dashed border-amber-500/30 p-8 text-center hover:border-amber-500/60 transition-colors" data-category="bioinfo">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-50 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-warm-900 mb-2">Bioinformatics</h3>
+                    <p class="text-sm text-stone-500 mb-4">生信数据分析与可视化项目</p>
+                    <span class="inline-block px-3 py-1 text-xs rounded-full bg-warm-100 text-stone-500">敬请期待</span>
+                </div>
+
+                <!-- Other 占位 -->
+                <div class="project-card group placeholder-card rounded-2xl border-2 border-dashed border-amber-500/30 p-8 text-center hover:border-amber-500/60 transition-colors" data-category="other">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-50 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-medium text-warm-900 mb-2">Other Works</h3>
+                    <p class="text-sm text-stone-500 mb-4">其他实验性项目与工具</p>
+                    <span class="inline-block px-3 py-1 text-xs rounded-full bg-warm-100 text-stone-500">敬请期待</span>
+                </div>
+            </div>
+
+            <p class="fade-up delay-300 text-center text-sm text-stone-400 mt-10">
+                项目正在开发中，很快会在这里更新。
+            </p>
+        </div>
+    </section>
+
+    <!-- 随笔 -->
+    <section id="essays" class="py-24 md:py-32 px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="fade-up mb-12">
+                <p class="font-mono text-xs text-amber-600 tracking-widest uppercase mb-4">Essays</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">随笔</h2>
+                <p class="text-stone-500">关于技术、学习与生活的零散思考</p>
+            </div>
+
+            <!-- 文章列表 -->
+            <div class="fade-up delay-200 space-y-6">
+                <a href="essay.html" class="group block bg-white rounded-2xl border border-warm-200 p-6 md:p-8 hover-lift transition-all">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 text-xs text-stone-500 mb-3">
+                                <span class="font-mono text-amber-600 tracking-widest uppercase">Essay</span>
+                                <span class="w-1 h-1 rounded-full bg-stone-300"></span>
+                                <span>2025.09 — 2026.06</span>
+                            </div>
+                            <h3 class="text-xl md:text-2xl font-bold text-warm-900 mb-2 group-hover:text-amber-600 transition-colors">
+                                热烈的瓦弟
+                            </h3>
+                            <p class="text-stone-500 text-sm md:text-base leading-relaxed line-clamp-2">
+                                一个关于大学室友、游戏、卫生与边界感的故事。从开学第一天的"A大A大"，到最后的宿舍大扫除。
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-stone-400 group-hover:text-amber-600 transition-colors">
+                            <span>阅读</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 未来文章的占位提示（可选，保持希望感） -->
+                <div class="rounded-2xl border border-dashed border-warm-200 p-6 text-center">
+                    <p class="text-sm text-stone-400">
+                        更多文字正在酝酿中……
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="py-24 md:py-32 px-6 bg-warm-900 text-warm-50">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="fade-up">
+                <p class="font-mono text-xs text-amber-400 tracking-widest uppercase mb-4">Contact</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">联系我</h2>
+                <p class="text-stone-400 mb-10 max-w-lg mx-auto">
+                    如果你对我的项目感兴趣，或者想聊聊技术、游戏与数据，欢迎随时联系。
+                </p>
+            </div>
+
+            <div class="fade-up delay-100">
+                <a href="mailto:sihongzang@gmail.com"
+                   class="inline-flex items-center gap-3 text-lg md:text-xl hover:text-amber-400 transition-colors group">
+                    <svg class="w-5 h-5 text-stone-500 group-hover:text-amber-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    sihongzang@gmail.com
+                </a>
+            </div>
+
+            <!-- 社交链接 -->
+            <div class="fade-up delay-200 flex justify-center gap-4 mt-10">
+                <!-- GitHub -->
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-11 h-11 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:border-amber-500 hover:text-amber-400 hover:scale-110 transition-all"
+                   title="GitHub">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <!-- Twitter / X -->
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-11 h-11 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:border-amber-500 hover:text-amber-400 hover:scale-110 transition-all"
+                   title="Twitter / X">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+                <!-- 知乎 -->
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-11 h-11 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:border-amber-500 hover:text-amber-400 hover:scale-110 transition-all"
+                   title="知乎">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.168H6.283a58.104 58.104 0 01-.112 3.797h2.96c.667 0 .593 1.196.593 1.196H6.183c.234 1.203.545 2.36.933 3.465.022.06.048.116.074.173h3.783c.02-.052.04-.104.058-.157.38-1.083.682-2.21.91-3.38h3.024c-.073.894-.293 1.764-.66 2.602a6.48 6.48 0 01-.584 1.108c.102.037.206.07.312.098 1.16.293 2.21.85 3.092 1.594a.75.75 0 00.49.183.745.745 0 00.62-1.163 8.276 8.276 0 00-1.853-1.693 6.453 6.453 0 00-.966-.527 9.088 9.088 0 00.646-.84c.533-.804.908-1.68 1.142-2.622.046-.184.085-.37.115-.556h-2.788c.09-.465.17-.93.238-1.396h3.024c.667 0 .593-1.196.593-1.196h-3.452a59.295 59.295 0 01.11-3.797h4.13c.544-.006.445-1.168.445-1.168h-4.587a33.16 33.16 0 01.68-2.11c.155-.376.325-.743.508-1.1a.748.748 0 00-1.318-.707 8.266 8.266 0 00-.753 1.65 31.86 31.86 0 00-.545 1.884H9.268a31.86 31.86 0 00-.545-1.884 8.266 8.266 0 00-.753-1.65.748.748 0 00-1.318.707c.183.357.353.724.508 1.1z"/>
+                    </svg>
+                </a>
+                <!-- 微信 / 公众号 -->
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-11 h-11 rounded-full border border-stone-700 flex items-center justify-center text-stone-400 hover:border-amber-500 hover:text-amber-400 hover:scale-110 transition-all"
+                   title="微信公众号">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 01.213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 00.167-.054l1.903-1.114a.864.864 0 01.717-.098 10.16 10.16 0 002.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178A1.17 1.17 0 014.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 01-1.162 1.178 1.17 1.17 0 01-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 01.598.082l1.584.926a.272.272 0 00.14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 01-.023-.156.49.49 0 01.201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 01-.969.983.976.976 0 01-.969-.983c0-.542.434-.982.969-.982z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <p class="fade-up delay-300 text-xs text-stone-600 mt-8">
+                点击图标访问我的社交主页 · 链接可在代码中修改
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 bg-warm-900 border-t border-stone-800">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-stone-600">
+                © 2026 Ciro Zang. Stay Hungry, Stay Foolish.
+            </p>
+            <p class="text-xs text-stone-700 font-mono">
+                Built with curiosity & caffeine.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== 导航栏滚动效果 =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 50) {
+                navbar.classList.add('glass', 'border-warm-200');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('glass', 'border-warm-200');
+                navbar.classList.add('border-transparent');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // ===== 移动端菜单 =====
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 点击链接后关闭菜单
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ===== 滚动渐显动画 =====
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== Projects 分类筛选 =====
+        const tabs = document.querySelectorAll('.project-tab');
+        const cards = document.querySelectorAll('.project-card');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 切换标签样式
+                tabs.forEach(t => {
+                    t.classList.remove('bg-warm-900', 'text-white', 'border-warm-900');
+                    t.classList.add('text-stone-600', 'border-warm-200');
+                });
+                tab.classList.remove('text-stone-600', 'border-warm-200');
+                tab.classList.add('bg-warm-900', 'text-white', 'border-warm-900');
+
+                // 筛选卡片
+                const category = tab.dataset.category;
+                cards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.style.opacity = '1', 10);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => card.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // ===== Canvas 粒子背景 =====
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        const PARTICLE_COUNT = 40;
+        const CONNECTION_DISTANCE = 120;
+        const MOUSE_DISTANCE = 150;
+
+        let mouse = { x: null, y: null };
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = (Math.random() - 0.5) * 0.3;
+                this.radius = Math.random() * 2 + 1;
+                this.baseX = this.x;
+                this.baseY = this.y;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // 边界反弹
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // 鼠标交互
+                if (mouse.x !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < MOUSE_DISTANCE) {
+                        const force = (MOUSE_DISTANCE - distance) / MOUSE_DISTANCE;
+                        const directionX = dx / distance;
+                        const directionY = dy / distance;
+                        this.vx -= directionX * force * 0.02;
+                        this.vy -= directionY * force * 0.02;
+                    }
+                }
+
+                // 速度限制
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > 1) {
+                    this.vx = (this.vx / speed) * 1;
+                    this.vy = (this.vy / speed) * 1;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < PARTICLE_COUNT; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawConnections() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < CONNECTION_DISTANCE) {
+                        const opacity = (1 - distance / CONNECTION_DISTANCE) * 0.15;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(245, 158, 11, ${opacity})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            drawConnections();
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        animate();
+
+        // 点击页面空白处关闭移动端菜单
+        document.addEventListener('click', (e) => {
+            if (!navbar.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
