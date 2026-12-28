@@ -364,6 +364,254 @@
         to { transform: translateY(105dvh) rotate(560deg); opacity: 0.15; }
       }
 
+      /* ---------- 首页新入口 ---------- */
+      .entry-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink-soft);
+        font-size: 13px;
+        font-weight: 600;
+        margin: 4px 2px -2px;
+      }
+      .entry-divider::before, .entry-divider::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: var(--line);
+        border-radius: 999px;
+      }
+      .module-card[data-entry="add"] .module-icon { background: #dff0d2; }
+      .module-card[data-entry="duo"] .module-icon { background: #e7defa; }
+      .fighter { position: relative; }
+      .custom-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        background: #ffe3da;
+        color: var(--tomato-deep);
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 4px 10px;
+        transform: rotate(3deg);
+      }
+
+      /* ---------- 自己加菜 / 几个都想吃 ---------- */
+      .page-title { font-size: 34px; letter-spacing: 1px; margin: 16px 0 6px; }
+      .page-sub { margin: 0 0 20px; color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
+      .panel-card {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .panel-title { font-size: 22px; letter-spacing: 1px; margin: 0 0 14px; }
+      .field-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 0 0 10px;
+      }
+      .scene-picker { display: flex; gap: 8px; margin-bottom: 20px; }
+      .scene-picker button {
+        flex: 1;
+        border: 2px solid var(--line);
+        background: #fffaf0;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 11px 4px;
+        font-size: 15px;
+        font-weight: 700;
+        min-height: 46px;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .scene-picker button.selected {
+        background: var(--tomato);
+        border-color: var(--tomato);
+        color: #fff;
+      }
+      .scene-picker button:active { transform: scale(0.96); }
+      .add-row { display: flex; gap: 10px; }
+      .text-input {
+        width: 100%;
+        flex: 1;
+        min-width: 0;
+        border: 2px solid var(--line);
+        background: #fffaf0;
+        color: var(--ink);
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-size: 16px;
+        font-family: inherit;
+        min-height: 54px;
+      }
+      .text-input:focus { outline: none; border-color: var(--orange); background: #fff; }
+      .text-input:disabled { opacity: 0.55; }
+      .btn-add { flex: 0 0 auto; padding-left: 26px; padding-right: 26px; }
+      .btn-block { width: 100%; }
+      .btn-primary:disabled { opacity: 0.45; box-shadow: none; cursor: default; }
+      .feedback { min-height: 22px; margin: 12px 0 0; font-size: 14px; line-height: 1.55; }
+      .feedback.success { color: #2e7d3b; font-weight: 600; }
+      .feedback.error { color: var(--tomato-deep); font-weight: 600; }
+      .custom-group { margin-bottom: 16px; }
+      .custom-group h4 { margin: 0 0 10px; font-size: 15px; }
+      .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+      .custom-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--cream-deep);
+        border-radius: 999px;
+        padding: 6px 6px 6px 14px;
+        font-size: 15px;
+        font-weight: 600;
+        max-width: 100%;
+      }
+      .custom-chip .chip-name { overflow-wrap: anywhere; }
+      .chip-delete {
+        flex: 0 0 auto;
+        width: 28px; height: 28px;
+        border-radius: 50%;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        color: var(--tomato-deep);
+        font-size: 16px;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+      .chip-delete:active { transform: scale(0.9); }
+      .empty-note {
+        border: 2px dashed #e8c491;
+        background: #fffaf0;
+        border-radius: 16px;
+        padding: 18px 16px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 0 16px;
+      }
+      .panel-card .btn-ghost { margin-top: 12px; }
+
+      .duo-row { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+      .duo-row-delete {
+        flex: 0 0 auto;
+        width: 40px; height: 40px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--tomato-deep);
+        font-size: 19px;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+      .duo-row-delete:active { transform: scale(0.9); }
+      .duo-row-delete:disabled { opacity: 0.3; cursor: default; }
+      .btn-add-row {
+        width: 100%;
+        border: 2px dashed #e8c491;
+        background: #fffaf0;
+        color: var(--tomato-deep);
+        border-radius: 16px;
+        padding: 13px 20px;
+        font-size: 15px;
+        font-weight: 700;
+        min-height: 50px;
+        margin-bottom: 14px;
+      }
+      .btn-add-row:active { transform: scale(0.98); }
+      .btn-add-row:disabled { opacity: 0.45; cursor: default; }
+      #duo-stage { margin: 22px 0 4px; }
+      .duo-cards { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+      .duo-card {
+        flex: 0 0 calc(50% - 7px);
+        min-width: 0;
+        position: relative;
+        background: var(--card);
+        border: 2.5px solid var(--line);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        min-height: 142px;
+        padding: 24px 12px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transition: transform 0.16s ease, opacity 0.3s ease, border-color 0.16s ease, background 0.16s ease;
+      }
+      .duo-card .duo-emoji { font-size: 42px; line-height: 1.15; display: block; margin-bottom: 8px; }
+      .duo-card .duo-name {
+        font-size: 24px;
+        letter-spacing: 1px;
+        margin: 0;
+        overflow-wrap: anywhere;
+        line-height: 1.3;
+      }
+      .duo-card.duo-hot {
+        border-color: var(--tomato);
+        background: #fff1e6;
+        transform: scale(1.045) translateY(-3px);
+        box-shadow: 0 16px 30px rgba(220, 70, 40, 0.26);
+      }
+      .duo-card.duo-winner {
+        border-color: var(--tomato);
+        background: #fff1e6;
+        transform: scale(1.04);
+        box-shadow: 0 16px 32px rgba(220, 70, 40, 0.3);
+      }
+      .duo-card.duo-loser { opacity: 0.32; transform: scale(0.95); filter: grayscale(0.6); }
+      .duo-paw-badge {
+        position: absolute;
+        top: -18px;
+        left: 10px;
+        font-size: 34px;
+        line-height: 1;
+        opacity: 0;
+        transform: rotate(-14deg) translateY(-6px);
+        pointer-events: none;
+        z-index: 4;
+      }
+      .duo-card.duo-hot .duo-paw-badge,
+      .duo-card.duo-winner .duo-paw-badge {
+        opacity: 1;
+        animation: pawTap 0.24s ease both;
+      }
+      @keyframes pawTap {
+        0% { transform: rotate(-14deg) translateY(-12px) scale(1.15); }
+        55% { transform: rotate(4deg) translateY(4px) scale(1.05); }
+        100% { transform: rotate(-8deg) translateY(0) scale(1); }
+      }
+      .duo-stamp {
+        display: none;
+        position: absolute;
+        top: -20px;
+        right: -8px;
+        width: 88px; height: 88px;
+        border-radius: 50%;
+        border: 3px solid var(--tomato);
+        background: rgba(255, 246, 233, 0.92);
+        color: var(--tomato);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        line-height: 1.35;
+        place-items: center;
+        text-align: center;
+        transform: rotate(12deg);
+        pointer-events: none;
+        z-index: 4;
+      }
+      .duo-stamp.show { display: grid; animation: stampIn 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+      #duo-result .copy-box { margin-top: 20px; }
+
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
@@ -441,6 +689,27 @@
             </span>
             <span class="module-arrow" aria-hidden="true">›</span>
           </button>
+
+          <div class="entry-divider" aria-hidden="true">还有两种玩法</div>
+
+          <button class="module-card" data-entry="add" id="entry-add">
+            <span class="module-icon" aria-hidden="true">✏️</span>
+            <span>
+              <p class="module-name display">自己加菜</p>
+              <p class="module-desc">想吃的没在菜单里？自己塞进上面的模块里</p>
+              <span class="pool-count" id="add-count-tag"></span>
+            </span>
+            <span class="module-arrow" aria-hidden="true">›</span>
+          </button>
+          <button class="module-card" data-entry="duo" id="entry-duo">
+            <span class="module-icon" aria-hidden="true">⚖️</span>
+            <span>
+              <p class="module-name display">几个都想吃</p>
+              <p class="module-desc">把纠结的都写下来，小七拍一个</p>
+              <span class="pool-count">小七替你选 · 不许耍赖</span>
+            </span>
+            <span class="module-arrow" aria-hidden="true">›</span>
+          </button>
         </div>
 
         <p class="rules">
@@ -497,6 +766,81 @@
           <button class="btn-ghost" id="regret-btn">反悔一次 <small>· 只此一次，重新抽 8 个</small></button>
           <p class="locked-note" id="locked-note" hidden>反悔机会用完啦，小七已经盖章锁定 🐾</p>
           <button class="btn-ghost" data-go-home>回首页</button>
+        </div>
+      </section>
+      <!-- ============ 自己加菜 ============ -->
+      <section class="screen" id="screen-add">
+        <div class="topbar">
+          <button class="back-btn" data-go-home>← 回首页</button>
+          <span class="scene-tag">✏️ 自己加菜</span>
+        </div>
+        <h2 class="page-title display">想加什么？</h2>
+        <p class="page-sub">
+          选个模块，写上菜名或店名，它就会进那个模块的池子里，每局抽 8 个时也有机会上场。
+          你加的会保存在这台手机上，下次打开还在。
+        </p>
+        <div class="panel-card">
+          <p class="field-label">加到哪个模块？</p>
+          <div class="scene-picker" role="group" aria-label="选择要加到的模块">
+            <button type="button" data-add-scene="takeout" aria-pressed="true">🛵 点外卖</button>
+            <button type="button" data-add-scene="street" aria-pressed="false">🏮 美食街</button>
+            <button type="button" data-add-scene="date" aria-pressed="false">🕯️ 约会大餐</button>
+          </div>
+          <label class="field-label" for="add-input">菜名或店名</label>
+          <div class="add-row">
+            <input
+              class="text-input"
+              id="add-input"
+              type="text"
+              maxlength="20"
+              placeholder="比如：麻辣烫"
+              autocomplete="off"
+              enterkeyhint="done"
+            />
+            <button class="btn-primary btn-add" id="add-btn">添加</button>
+          </div>
+          <p class="feedback" id="add-feedback" aria-live="polite"></p>
+        </div>
+        <div class="panel-card">
+          <h3 class="panel-title display">我加的</h3>
+          <div id="custom-list"></div>
+          <button class="btn-primary btn-block" id="copy-custom-btn">复制我加的发给他</button>
+          <p class="copy-hint" id="copy-custom-hint" aria-live="polite"></p>
+          <button class="btn-ghost btn-block" id="play-added-btn">加完了，去玩一局 →</button>
+        </div>
+      </section>
+
+      <!-- ============ 几个都想吃 ============ -->
+      <section class="screen" id="screen-duo">
+        <div class="topbar">
+          <button class="back-btn" data-go-home>← 回首页</button>
+          <span class="scene-tag">⚖️ 几个都想吃</span>
+        </div>
+        <h2 class="page-title display">几个都想吃？</h2>
+        <p class="page-sub">
+          把正在犹豫的几个都写下来（2–8 个，空行不算），让小七随机拍一个。
+          猫爪落下、盖章定案，不许耍赖。
+        </p>
+        <div class="panel-card">
+          <p class="field-label">纠结的候选</p>
+          <div id="duo-rows"></div>
+          <button class="btn-add-row" id="duo-add-row-btn" type="button">＋ 再加一个</button>
+          <button class="btn-primary btn-block" id="duo-pick-btn">让小七选 🐾</button>
+          <p class="feedback" id="duo-feedback" aria-live="polite"></p>
+        </div>
+
+        <div id="duo-stage" hidden>
+          <div class="duo-cards" id="duo-cards"></div>
+        </div>
+
+        <div id="duo-result" hidden>
+          <div class="copy-box" id="duo-copy-text"></div>
+          <p class="copy-hint" id="duo-copy-hint" aria-live="polite"></p>
+          <div class="actions">
+            <button class="btn-primary" id="duo-copy-btn">复制结果发给他</button>
+            <button class="btn-ghost" id="duo-again-btn">换一批再纠结</button>
+            <button class="btn-ghost" data-go-home>回首页</button>
+          </div>
         </div>
       </section>
     </main>
@@ -564,6 +908,75 @@
         date: { label: "🕯️ 约会大餐", kicker: "约会大餐，就定它", phrase: "约会大餐" }
       };
 
+      var SCENE_SHORT = { takeout: "点外卖", street: "去美食街", date: "约会大餐" };
+      var SCENE_KEYS = ["takeout", "street", "date"];
+
+      /* ---------------- 她自己加的菜（localStorage 持久化） ---------------- */
+      var CUSTOM_KEY = "xiaoqi-custom-menus-v1";
+      var customMenus = { takeout: [], street: [], date: [] };
+
+      function normalizeName(name) {
+        return String(name == null ? "" : name).trim().replace(/\s+/g, " ");
+      }
+      function emojiForName(name) {
+        // 她自己写的候选统一用餐盘图标，避免图标和菜名对不上
+        return "🍽️";
+      }
+      function poolFor(scene) {
+        return MENUS[scene].concat(customMenus[scene]);
+      }
+      function customTotal() {
+        return SCENE_KEYS.reduce(function (sum, k) { return sum + customMenus[k].length; }, 0);
+      }
+      function loadCustom() {
+        try {
+          var raw = window.localStorage.getItem(CUSTOM_KEY);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          SCENE_KEYS.forEach(function (scene) {
+            if (!data || !Array.isArray(data[scene])) return;
+            var seen = {};
+            MENUS[scene].forEach(function (item) { seen[item.name.toLowerCase()] = true; });
+            data[scene].forEach(function (entry) {
+              var name = normalizeName(entry).slice(0, 20);
+              var key = name.toLowerCase();
+              if (!name || seen[key]) return;
+              seen[key] = true;
+              customMenus[scene].push({ name: name, emoji: emojiForName(name), custom: true });
+            });
+          });
+        } catch (e) { /* 存不了就当没存过，本次打开内照样能加 */ }
+      }
+      function saveCustom() {
+        try {
+          var data = {};
+          SCENE_KEYS.forEach(function (scene) {
+            data[scene] = customMenus[scene].map(function (item) { return item.name; });
+          });
+          window.localStorage.setItem(CUSTOM_KEY, JSON.stringify(data));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      function updatePoolCounts() {
+        document.querySelectorAll("[data-pool-count]").forEach(function (el) {
+          var scene = el.getAttribute("data-pool-count");
+          var mine = customMenus[scene].length;
+          el.textContent = mine
+            ? "共 " + poolFor(scene).length + " 个 · 你加了 " + mine + " 个 · 抽 " + DRAW_SIZE + " 个"
+            : "共 " + poolFor(scene).length + " 个候选 · 每局抽 " + DRAW_SIZE + " 个";
+        });
+        var tag = $("add-count-tag");
+        if (tag) {
+          var total = customTotal();
+          tag.textContent = total
+            ? "已加 " + total + " 个 · 保存在这台手机上"
+            : "保存在这台手机上 · 下次打开还在";
+        }
+      }
+      loadCustom();
+
       /* ---------------- 状态 ---------------- */
       var state = {
         scene: null,        // takeout / street / date
@@ -605,7 +1018,7 @@
 
       function startScene(scene) {
         state.scene = scene;
-        var pool = MENUS[scene];
+        var pool = poolFor(scene);
         // 随机抽 8 个不重复候选参赛（池子不足 8 个就全上）；反悔重开也会重新抽
         var entrants = shuffled(pool).slice(0, Math.min(DRAW_SIZE, pool.length));
         startBattle(entrants, pool.length);
@@ -670,9 +1083,21 @@
       function fighterCard(item, opponent, enterClass) {
         var btn = document.createElement("button");
         btn.className = "fighter " + enterClass;
-        btn.innerHTML =
-          '<span class="food-emoji" aria-hidden="true">' + item.emoji + "</span>" +
-          '<p class="food-name display">' + item.name + "</p>";
+        if (item.custom) {
+          var badge = document.createElement("span");
+          badge.className = "custom-badge";
+          badge.textContent = "我加的";
+          btn.appendChild(badge);
+        }
+        var emoji = document.createElement("span");
+        emoji.className = "food-emoji";
+        emoji.setAttribute("aria-hidden", "true");
+        emoji.textContent = item.emoji;
+        btn.appendChild(emoji);
+        var name = document.createElement("p");
+        name.className = "food-name display";
+        name.textContent = item.name;
+        btn.appendChild(name);
         btn.addEventListener("click", function () { choose(item, btn); });
         return btn;
       }
@@ -755,26 +1180,7 @@
       }
 
       /* ---------------- 复制 ---------------- */
-      function copyResult() {
-        var text = resultSentence();
-        var btn = $("copy-btn");
-        var hint = $("copy-hint");
-
-        function onSuccess() {
-          btn.textContent = "已复制，去发给他吧 ✓";
-          btn.classList.add("copied");
-          hint.textContent = "";
-        }
-        function onFail() {
-          hint.textContent = "自动复制没成功，长按上面虚线框里的文字，手动复制一下";
-          var box = $("copy-text");
-          var range = document.createRange();
-          range.selectNodeContents(box);
-          var sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-        }
-
+      function copyTextToClipboard(text, onSuccess, onFail) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(onSuccess, function () {
             fallbackCopy(text) ? onSuccess() : onFail();
@@ -782,6 +1188,28 @@
         } else {
           fallbackCopy(text) ? onSuccess() : onFail();
         }
+      }
+
+      function copyResult() {
+        var btn = $("copy-btn");
+        var hint = $("copy-hint");
+        copyTextToClipboard(
+          resultSentence(),
+          function () {
+            btn.textContent = "已复制，去发给他吧 ✓";
+            btn.classList.add("copied");
+            hint.textContent = "";
+          },
+          function () {
+            hint.textContent = "自动复制没成功，长按上面虚线框里的文字，手动复制一下";
+            var box = $("copy-text");
+            var range = document.createRange();
+            range.selectNodeContents(box);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        );
       }
 
       function fallbackCopy(text) {
@@ -801,25 +1229,422 @@
         }
       }
 
+      /* ---------------- 自己加菜 ---------------- */
+      var addScene = "takeout";
+
+      function setFeedback(id, message, kind) {
+        var el = $(id);
+        el.textContent = message;
+        el.className = "feedback" + (kind ? " " + kind : "");
+      }
+
+      function setAddScene(scene) {
+        addScene = scene;
+        document.querySelectorAll("[data-add-scene]").forEach(function (btn) {
+          var selected = btn.getAttribute("data-add-scene") === scene;
+          btn.classList.toggle("selected", selected);
+          btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        $("play-added-btn").textContent = "加完了，去玩「" + SCENE_SHORT[scene] + "」→";
+      }
+
+      function renderCustomList() {
+        var container = $("custom-list");
+        container.innerHTML = "";
+        if (!customTotal()) {
+          var empty = document.createElement("p");
+          empty.className = "empty-note";
+          empty.textContent = "还没加过呢。想吃的没在菜单里，就往上面塞一个 🐾";
+          container.appendChild(empty);
+        } else {
+          SCENE_KEYS.forEach(function (scene) {
+            if (!customMenus[scene].length) return;
+            var group = document.createElement("div");
+            group.className = "custom-group";
+            var title = document.createElement("h4");
+            title.textContent = SCENES[scene].label;
+            group.appendChild(title);
+            var list = document.createElement("div");
+            list.className = "chip-list";
+            customMenus[scene].forEach(function (item) {
+              var chip = document.createElement("span");
+              chip.className = "custom-chip";
+              var name = document.createElement("span");
+              name.className = "chip-name";
+              name.textContent = item.emoji + " " + item.name;
+              chip.appendChild(name);
+              var del = document.createElement("button");
+              del.className = "chip-delete";
+              del.type = "button";
+              del.textContent = "×";
+              del.setAttribute("aria-label", "删除「" + item.name + "」");
+              del.addEventListener("click", function () { deleteCustom(scene, item.name); });
+              chip.appendChild(del);
+              list.appendChild(chip);
+            });
+            group.appendChild(list);
+            container.appendChild(group);
+          });
+        }
+        $("copy-custom-btn").disabled = !customTotal();
+        updatePoolCounts();
+      }
+
+      function addCustom() {
+        var input = $("add-input");
+        var name = normalizeName(input.value);
+        if (!name) {
+          setFeedback("add-feedback", "先写个菜名或店名嘛，小七等着呢 🐾", "error");
+          input.focus();
+          return;
+        }
+        if (name.length > 20) {
+          setFeedback("add-feedback", "名字太长啦，最多 20 个字", "error");
+          return;
+        }
+        var duplicate = poolFor(addScene).some(function (item) {
+          return item.name.toLowerCase() === name.toLowerCase();
+        });
+        if (duplicate) {
+          setFeedback("add-feedback", "「" + name + "」在「" + SCENE_SHORT[addScene] + "」里已经有啦，换一个吧", "error");
+          return;
+        }
+        customMenus[addScene].push({ name: name, emoji: emojiForName(name), custom: true });
+        var saved = saveCustom();
+        input.value = "";
+        renderCustomList();
+        setFeedback(
+          "add-feedback",
+          "加好啦！「" + name + "」已经进「" + SCENE_SHORT[addScene] + "」的池子了" +
+            (saved ? "" : "（这台手机没存住，关掉页面可能就没了）"),
+          "success"
+        );
+        input.focus();
+      }
+
+      function deleteCustom(scene, name) {
+        customMenus[scene] = customMenus[scene].filter(function (item) { return item.name !== name; });
+        saveCustom();
+        renderCustomList();
+        setFeedback("add-feedback", "删掉啦，「" + name + "」不在「" + SCENE_SHORT[scene] + "」的池子里了", "success");
+      }
+
+      function copyCustomList() {
+        if (!customTotal()) return;
+        var lines = ["我加的菜单："];
+        SCENE_KEYS.forEach(function (scene) {
+          if (!customMenus[scene].length) return;
+          lines.push(
+            SCENE_SHORT[scene] + "：" +
+            customMenus[scene].map(function (item) { return item.name; }).join("、")
+          );
+        });
+        var btn = $("copy-custom-btn");
+        var hint = $("copy-custom-hint");
+        copyTextToClipboard(
+          lines.join("\n"),
+          function () {
+            btn.textContent = "已复制，去发给他吧 ✓";
+            btn.classList.add("copied");
+            hint.textContent = "";
+            setTimeout(function () {
+              btn.textContent = "复制我加的发给他";
+              btn.classList.remove("copied");
+            }, 2600);
+          },
+          function () {
+            hint.textContent = "自动复制没成功，再点一次试试";
+          }
+        );
+      }
+
+      /* ---------------- 几个都想吃 ---------------- */
+      var DUO_MIN = 2;
+      var DUO_MAX = 8;
+      var DUO_PLACEHOLDERS = [
+        "比如：螺蛳粉", "比如：炸鸡", "比如：寿司", "比如：烤肉",
+        "比如：麻辣烫", "比如：椰子鸡", "比如：汉堡", "比如：小龙虾"
+      ];
+      var duoState = { animating: false, token: 0, winnerName: "" };
+
+      function duoInputs() {
+        return Array.prototype.slice.call(document.querySelectorAll(".duo-input"));
+      }
+
+      function updateDuoRowControls() {
+        var rows = document.querySelectorAll(".duo-row");
+        rows.forEach(function (row, i) {
+          row.querySelector(".duo-input").setAttribute("aria-label", "第 " + (i + 1) + " 个候选");
+          row.querySelector(".duo-row-delete").disabled = rows.length <= DUO_MIN;
+        });
+        var addBtn = $("duo-add-row-btn");
+        addBtn.disabled = rows.length >= DUO_MAX;
+        addBtn.textContent = rows.length >= DUO_MAX ? "最多 8 个啦，再多小七也纠结" : "＋ 再加一个";
+      }
+
+      function createDuoRow() {
+        var row = document.createElement("div");
+        row.className = "duo-row";
+        var input = document.createElement("input");
+        input.className = "text-input duo-input";
+        input.type = "text";
+        input.maxLength = 20;
+        input.autocomplete = "off";
+        input.placeholder = DUO_PLACEHOLDERS[duoInputs().length % DUO_PLACEHOLDERS.length];
+        input.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") pickDuo();
+        });
+        row.appendChild(input);
+        var del = document.createElement("button");
+        del.className = "duo-row-delete";
+        del.type = "button";
+        del.textContent = "×";
+        del.setAttribute("aria-label", "删除这一行");
+        del.addEventListener("click", function () {
+          if (document.querySelectorAll(".duo-row").length <= DUO_MIN) return;
+          row.remove();
+          updateDuoRowControls();
+        });
+        row.appendChild(del);
+        $("duo-rows").appendChild(row);
+        updateDuoRowControls();
+        return input;
+      }
+
+      function renderDuoRows(count) {
+        $("duo-rows").innerHTML = "";
+        for (var i = 0; i < count; i++) createDuoRow();
+        updateDuoRowControls();
+      }
+
+      function setDuoControlsDisabled(disabled) {
+        duoInputs().forEach(function (input) { input.disabled = disabled; });
+        document.querySelectorAll(".duo-row-delete").forEach(function (btn) {
+          btn.disabled = disabled || document.querySelectorAll(".duo-row").length <= DUO_MIN;
+        });
+        if (disabled) {
+          $("duo-add-row-btn").disabled = true;
+        } else {
+          updateDuoRowControls();
+        }
+      }
+
+      function buildDuoCards(names) {
+        var container = $("duo-cards");
+        container.innerHTML = "";
+        names.forEach(function (name) {
+          var card = document.createElement("div");
+          card.className = "duo-card";
+          var paw = document.createElement("span");
+          paw.className = "duo-paw-badge";
+          paw.setAttribute("aria-hidden", "true");
+          paw.textContent = "🐾";
+          card.appendChild(paw);
+          var stamp = document.createElement("span");
+          stamp.className = "duo-stamp";
+          stamp.innerHTML = "小七选了<br />这个";
+          card.appendChild(stamp);
+          var emoji = document.createElement("span");
+          emoji.className = "duo-emoji";
+          emoji.setAttribute("aria-hidden", "true");
+          emoji.textContent = emojiForName(name);
+          card.appendChild(emoji);
+          var label = document.createElement("p");
+          label.className = "duo-name display";
+          label.textContent = name;
+          card.appendChild(label);
+          container.appendChild(card);
+        });
+      }
+
+      function setDuoHot(idx) {
+        document.querySelectorAll(".duo-card").forEach(function (card, i) {
+          var hot = i === idx;
+          if (hot && !card.classList.contains("duo-hot")) {
+            card.classList.remove("duo-hot");
+            void card.offsetWidth;
+          }
+          card.classList.toggle("duo-hot", hot);
+        });
+      }
+
+      function pickDuo() {
+        if (duoState.animating) return;
+        var names = duoInputs()
+          .map(function (input) { return normalizeName(input.value); })
+          .filter(function (name) { return name.length > 0; });
+        if (names.length < DUO_MIN) {
+          setFeedback("duo-feedback", "先填至少两个嘛，少了小七没法选 🐾", "error");
+          var firstEmpty = duoInputs().filter(function (input) { return !normalizeName(input.value); })[0];
+          if (firstEmpty) firstEmpty.focus();
+          return;
+        }
+        var seen = {};
+        var duplicate = null;
+        names.forEach(function (name) {
+          var key = name.toLowerCase();
+          if (seen[key]) duplicate = name;
+          seen[key] = true;
+        });
+        if (duplicate) {
+          setFeedback("duo-feedback", "「" + duplicate + "」写了两次啦，改一下再让小七拍 😼", "error");
+          return;
+        }
+        setFeedback("duo-feedback", "");
+        buildDuoCards(names);
+        $("duo-stage").hidden = false;
+        $("duo-result").hidden = true;
+        setDuoControlsDisabled(true);
+        var pickBtn = $("duo-pick-btn");
+        pickBtn.disabled = true;
+        pickBtn.textContent = "小七正在拍板…🐾";
+
+        var winnerIdx = Math.floor(Math.random() * names.length);
+        duoState.winnerName = names[winnerIdx];
+        duoState.animating = true;
+        var token = ++duoState.token;
+        $("duo-stage").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+
+        if (reducedMotion) {
+          setDuoHot(winnerIdx);
+          setTimeout(function () { finishDuo(winnerIdx, token); }, 80);
+          return;
+        }
+        // 猫爪在候选卡之间来回拍，越拍越慢，最后停在随机选中的那张
+        var steps = 13;
+        var sequence = [];
+        var prev = -1;
+        for (var i = 0; i < steps - 1; i++) {
+          var idx;
+          do { idx = Math.floor(Math.random() * names.length); } while (idx === prev);
+          sequence.push(idx);
+          prev = idx;
+        }
+        if (prev === winnerIdx) {
+          sequence[sequence.length - 1] = (winnerIdx + 1) % names.length;
+        }
+        sequence.push(winnerIdx);
+        var step = 0;
+        (function tick() {
+          if (token !== duoState.token) return;
+          setDuoHot(sequence[step]);
+          step++;
+          if (step < sequence.length) {
+            setTimeout(tick, 45 + step * 8);
+          } else {
+            setTimeout(function () { finishDuo(winnerIdx, token); }, 240);
+          }
+        })();
+      }
+
+      function finishDuo(winnerIdx, token) {
+        if (token !== duoState.token) return;
+        duoState.animating = false;
+        document.querySelectorAll(".duo-card").forEach(function (card, i) {
+          card.classList.remove("duo-hot");
+          card.classList.add(i === winnerIdx ? "duo-winner" : "duo-loser");
+          if (i === winnerIdx) card.querySelector(".duo-stamp").classList.add("show");
+        });
+        $("duo-copy-text").textContent =
+          "纠结了半天，小七替我选了：" + duoState.winnerName + "，就它了";
+        $("duo-copy-hint").textContent = "";
+        var copyBtn = $("duo-copy-btn");
+        copyBtn.textContent = "复制结果发给他";
+        copyBtn.classList.remove("copied");
+        // 同一批不给重抽：藏起选择按钮，只能换一批重新纠结
+        $("duo-pick-btn").hidden = true;
+        $("duo-result").hidden = false;
+        celebrate();
+        $("duo-result").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+      }
+
+      function resetDuo() {
+        duoState.token++;
+        duoState.animating = false;
+        duoState.winnerName = "";
+        renderDuoRows(3);
+        var pickBtn = $("duo-pick-btn");
+        pickBtn.hidden = false;
+        pickBtn.disabled = false;
+        pickBtn.textContent = "让小七选 🐾";
+        $("duo-stage").hidden = true;
+        $("duo-result").hidden = true;
+        setFeedback("duo-feedback", "");
+      }
+
+      function copyDuoResult() {
+        var btn = $("duo-copy-btn");
+        var hint = $("duo-copy-hint");
+        copyTextToClipboard(
+          $("duo-copy-text").textContent,
+          function () {
+            btn.textContent = "已复制，去发给他吧 ✓";
+            btn.classList.add("copied");
+            hint.textContent = "";
+          },
+          function () {
+            hint.textContent = "自动复制没成功，长按上面虚线框里的文字，手动复制一下";
+            var range = document.createRange();
+            range.selectNodeContents($("duo-copy-text"));
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        );
+      }
+
       /* ---------------- 事件绑定 ---------------- */
-      // 首页卡片显示各模块菜单池总数
-      document.querySelectorAll("[data-pool-count]").forEach(function (el) {
-        var scene = el.getAttribute("data-pool-count");
-        el.textContent = "共 " + MENUS[scene].length + " 个候选 · 每局抽 " + DRAW_SIZE + " 个";
-      });
-      document.querySelectorAll(".module-card").forEach(function (card) {
+      // 首页卡片显示各模块菜单池总数（含她自己加的）
+      updatePoolCounts();
+      renderCustomList();
+      setAddScene("takeout");
+      document.querySelectorAll(".module-card[data-scene]").forEach(function (card) {
         card.addEventListener("click", function () {
           startScene(card.getAttribute("data-scene"));
         });
       });
+      $("entry-add").addEventListener("click", function () { showScreen("screen-add"); });
+      $("entry-duo").addEventListener("click", function () { showScreen("screen-duo"); });
       document.querySelectorAll("[data-go-home]").forEach(function (btn) {
-        btn.addEventListener("click", function () { showScreen("screen-home"); });
+        btn.addEventListener("click", function () {
+          if (duoState.animating) resetDuo();
+          updatePoolCounts();
+          showScreen("screen-home");
+        });
       });
       $("copy-btn").addEventListener("click", copyResult);
       $("regret-btn").addEventListener("click", function () {
         if (regretUsed[state.scene]) return;
         regretUsed[state.scene] = true;
         startScene(state.scene);
+      });
+
+      // 自己加菜
+      document.querySelectorAll("[data-add-scene]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setAddScene(btn.getAttribute("data-add-scene"));
+          setFeedback("add-feedback", "");
+        });
+      });
+      $("add-btn").addEventListener("click", addCustom);
+      $("add-input").addEventListener("keydown", function (event) {
+        if (event.key === "Enter") addCustom();
+      });
+      $("copy-custom-btn").addEventListener("click", copyCustomList);
+      $("play-added-btn").addEventListener("click", function () { startScene(addScene); });
+
+      // 几个都想吃
+      renderDuoRows(3);
+      $("duo-add-row-btn").addEventListener("click", function () {
+        if (document.querySelectorAll(".duo-row").length >= DUO_MAX) return;
+        createDuoRow().focus();
+      });
+      $("duo-pick-btn").addEventListener("click", pickDuo);
+      $("duo-copy-btn").addEventListener("click", copyDuoResult);
+      $("duo-again-btn").addEventListener("click", function () {
+        resetDuo();
+        var first = duoInputs()[0];
+        if (first) first.focus();
       });
     </script>
   </body>
