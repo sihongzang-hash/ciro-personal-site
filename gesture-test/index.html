@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>照片球 · 手势测试</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(120% 90% at 50% 20%, #16233f 0%, #0a1120 55%, #05080f 100%);
+    color: #f3e9d2; font-family: "Songti SC", "STSong", serif;
+    overflow: hidden; -webkit-user-select: none; user-select: none;
+    touch-action: none;
+  }
+  #stars { position: fixed; inset: 0; pointer-events: none; }
+  header { position: fixed; top: 0; left: 0; right: 0; text-align: center; padding: 28px 16px 0; pointer-events: none; z-index: 3; }
+  header .kicker { font-size: 12px; letter-spacing: .5em; color: #c9a45c; text-indent: .5em; }
+  header h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 600; letter-spacing: .18em; text-indent: .18em; margin-top: 8px; }
+  header p { margin-top: 10px; font-size: 14px; color: rgba(243,233,210,.72); }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; perspective: 1100px; cursor: grab; }
+  #stage:active { cursor: grabbing; }
+  #sphere { position: relative; width: 0; height: 0; transform-style: preserve-3d; }
+  .ph {
+    position: absolute; left: -38px; top: -50px; width: 76px; height: 100px;
+    background: #fdfaf2; padding: 5px 5px 16px; border-radius: 3px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.55);
+    backface-visibility: hidden; will-change: transform, opacity;
+  }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; text-align: center; padding: 0 16px 26px; z-index: 3; }
+  #btn-gesture {
+    font: inherit; font-size: 16px; letter-spacing: .12em;
+    color: #f3e9d2; background: rgba(201,164,92,.14);
+    border: 1px solid rgba(201,164,92,.75); border-radius: 999px;
+    padding: 12px 34px; cursor: pointer; backdrop-filter: blur(4px);
+  }
+  #btn-gesture.on { background: rgba(201,164,92,.38); }
+  #hint { margin-top: 12px; font-size: 13px; color: rgba(243,233,210,.75); min-height: 18px; }
+  #privacy { margin-top: 6px; font-size: 11px; color: rgba(243,233,210,.45); }
+  #preview {
+    position: fixed; right: 16px; bottom: 110px; width: 132px; z-index: 4;
+    border-radius: 14px; overflow: hidden; display: none;
+    border: 1px solid rgba(201,164,92,.6); box-shadow: 0 10px 30px rgba(0,0,0,.6);
+    background: #000;
+  }
+  #preview video { width: 100%; display: block; transform: scaleX(-1); }
+  #preview canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform: scaleX(-1); }
+  #preview button {
+    position: absolute; top: 4px; right: 4px; width: 24px; height: 24px;
+    border-radius: 50%; border: none; background: rgba(0,0,0,.55); color: #fff;
+    font-size: 14px; line-height: 1; cursor: pointer; z-index: 2;
+  }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<header>
+  <div class="kicker">测 试</div>
+  <h1>我们的照片球</h1>
+  <p>拨一拨，它会跟着转；开手势，手掌移动也能转。</p>
+</header>
+<div id="stage"><div id="sphere"></div></div>
+<div id="preview">
+  <video id="cam" playsinline muted></video>
+  <canvas id="dots"></canvas>
+  <button id="btn-close" aria-label="关闭摄像头">×</button>
+</div>
+<footer>
+  <button id="btn-gesture">手势控制</button>
+  <div id="hint">这是手势测试页，照片是占位图。</div>
+  <div id="privacy">摄像头画面只在本机处理，不上传、不保存。</div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var sphere = document.getElementById('sphere');
+  var stage = document.getElementById('stage');
+  var hint = document.getElementById('hint');
+  var btn = document.getElementById('btn-gesture');
+  var preview = document.getElementById('preview');
+  var video = document.getElementById('cam');
+  var dots = document.getElementById('dots');
+
+  /* ---------- 照片球（CSS 3D，约 40 张占位图） ---------- */
+  var N = 42, items = [];
+  var radius = Math.min(window.innerWidth, window.innerHeight) * 0.34;
+  radius = Math.max(150, Math.min(280, radius));
+  for (var i = 0; i < N; i++) {
+    var y = 1 - (i / (N - 1)) * 2;
+    var r = Math.sqrt(Math.max(0, 1 - y * y));
+    var theta = i * 2.399963; /* 黄金角 */
+    var el = document.createElement('div');
+    el.className = 'ph';
+    var img = document.createElement('img');
+    img.src = 'https://picsum.photos/seed/gesture' + i + '/200/260';
+    img.alt = '';
+    el.appendChild(img);
+    sphere.appendChild(el);
+    items.push({ el: el, x: Math.cos(theta) * r, y: y, z: Math.sin(theta) * r });
+  }
+  var rotY = 0, rotX = -8, velY = 0.12, velX = 0, zoom = 1, zoomTarget = 1;
+  function render() {
+    var cy = Math.cos(rotY * Math.PI / 180), sy = Math.sin(rotY * Math.PI / 180);
+    var cx = Math.cos(rotX * Math.PI / 180), sx = Math.sin(rotX * Math.PI / 180);
+    for (var j = 0; j < items.length; j++) {
+      var p = items[j];
+      var x1 = p.x * cy + p.z * sy;
+      var z1 = -p.x * sy + p.z * cy;
+      var y2 = p.y * cx - z1 * sx;
+      var z2 = p.y * sx + z1 * cx;
+      var depth = (z2 + 1) / 2; /* 0 背面 ~ 1 正面 */
+      var s = (0.55 + depth * 0.6) * zoom;
+      p.el.style.transform =
+        'translate3d(' + (x1 * radius).toFixed(1) + 'px,' + (-y2 * radius).toFixed(1) + 'px,' + (z2 * radius).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+      p.el.style.opacity = (0.12 + depth * 0.88).toFixed(2);
+      p.el.style.zIndex = String(Math.round(depth * 100));
+    }
+  }
+  var dragging = false, lastX = 0, lastY = 0, lastInput = 0;
+  stage.addEventListener('pointerdown', function (e) {
+    dragging = true; lastX = e.clientX; lastY = e.clientY; velY = 0; velX = 0;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    rotY += dx * 0.35; rotX = Math.max(-55, Math.min(55, rotX + dy * 0.25));
+    velY = dx * 0.35; velX = dy * 0.25; lastInput = performance.now();
+  });
+  function endDrag() { dragging = false; lastInput = performance.now(); }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  /* ---------- 粒子星尘 ---------- */
+  var cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+  var stars = [], meteors = [], W = 0, H = 0;
+  function sizeCanvas() {
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.max(60, Math.min(150, Math.round(W * H / 12000)));
+    stars = [];
+    for (var k = 0; k < count; k++) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.random() * 1.6,
+                   p: Math.random() * Math.PI * 2, s: 0.2 + Math.random() * 0.7,
+                   vy: -(2 + Math.random() * 6) });
+    }
+  }
+  sizeCanvas();
+  window.addEventListener('resize', sizeCanvas);
+  var nextMeteor = performance.now() + 4000;
+  function drawStars(now, dt) {
+    ctx.clearRect(0, 0, W, H);
+    for (var k = 0; k < stars.length; k++) {
+      var st = stars[k];
+      st.y += st.vy * dt; if (st.y < -4) { st.y = H + 4; st.x = Math.random() * W; }
+      var tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now / 900 * st.s + st.p));
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(233,201,140,' + (0.75 * tw).toFixed(3) + ')';
+      ctx.fill();
+    }
+    if (now > nextMeteor) {
+      meteors.push({ x: W * (0.25 + Math.random() * 0.6), y: H * Math.random() * 0.3,
+                     vx: -(260 + Math.random() * 160), vy: 150 + Math.random() * 90, life: 1 });
+      nextMeteor = now + 7000 + Math.random() * 7000;
+    }
+    meteors = meteors.filter(function (m) { return m.life > 0; });
+    for (var mI = 0; mI < meteors.length; mI++) {
+      var m = meteors[mI];
+      m.x += m.vx * dt; m.y += m.vy * dt; m.life -= dt * 0.55;
+      var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 0.28, m.y - m.vy * 0.28);
+      grad.addColorStop(0, 'rgba(255,240,205,' + (0.9 * Math.max(0, m.life)).toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(255,240,205,0)');
+      ctx.strokeStyle = grad; ctx.lineWidth = 2; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 0.28, m.y - m.vy * 0.28); ctx.stroke();
+    }
+  }
+
+  /* ---------- 主循环 ---------- */
+  var prevT = performance.now();
+  function loop(now) {
+    var dt = Math.min(0.05, (now - prevT) / 1000); prevT = now;
+    if (!dragging && !gestureOn) {
+      rotY += velY; rotX = Math.max(-55, Math.min(55, rotX + velX));
+      velY *= 0.96; velX *= 0.96;
+      if (now - lastInput > 2500 && Math.abs(velY) < 0.12) velY += (0.12 - velY) * 0.02;
+    }
+    zoom += (zoomTarget - zoom) * 0.12;
+    render();
+    if (!document.hidden) drawStars(now, dt);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* ---------- 手势控制 ---------- */
+  var gestureOn = false, stream = null, hands = null, rafId = 0, sending = false;
+  var palmPrev = null;
+  function setHint(t) { hint.textContent = t; }
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+      setTimeout(function () { reject(new Error('timeout')); }, 12000);
+    });
+  }
+  function stopGesture(msg) {
+    gestureOn = false; palmPrev = null; zoomTarget = 1;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    video.srcObject = null;
+    preview.style.display = 'none';
+    btn.textContent = '手势控制'; btn.classList.remove('on');
+    if (msg) setHint(msg);
+  }
+  document.getElementById('btn-close').addEventListener('click', function () {
+    stopGesture('手势关了。用手指拨一拨球也一样。');
+  });
+  btn.addEventListener('click', function () {
+    if (gestureOn) { stopGesture('手势关了。用手指拨一拨球也一样。'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setHint('这个浏览器不支持摄像头，手势开不了。用手指拨一拨球也一样。');
+      return;
+    }
+    setHint('正在请求摄像头…弹窗点允许。');
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+      .then(function (s) {
+        stream = s; video.srcObject = s;
+        return video.play().catch(function () {});
+      })
+      .then(function () {
+        setHint('摄像头开了，正在加载手势识别…');
+        return loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js');
+      })
+      .then(function () {
+        hands = new window.Hands({
+          locateFile: function (f) {
+            return 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/' + f;
+          }
+        });
+        hands.setOptions({ maxNumHands: 1, modelComplexity: 0,
+                           minDetectionConfidence: 0.6, minTrackingConfidence: 0.6 });
+        hands.onResults(onHands);
+        gestureOn = true;
+        preview.style.display = 'block';
+        btn.textContent = '手势开着 · 点我关'; btn.classList.add('on');
+        setHint('把手掌举到镜头前，左右上下移动转球，捏合放大。');
+        pump();
+      })
+      .catch(function (err) {
+        if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) {
+          stopGesture('摄像头权限被拒绝了，手势没开。想开的话在浏览器设置里允许摄像头再试。');
+        } else if (err && err.name === 'NotFoundError') {
+          stopGesture('没找到摄像头，手势开不了。用手指拨一拨球也一样。');
+        } else {
+          stopGesture('手势识别加载失败（网络问题），球照样能用手指拨。');
+        }
+      });
+  });
+  function pump() {
+    if (!gestureOn) return;
+    if (!sending && video.readyState >= 2) {
+      sending = true;
+      hands.send({ image: video }).then(function () { sending = false; },
+                                       function () { sending = false; });
+    }
+    rafId = requestAnimationFrame(pump);
+  }
+  function onHands(res) {
+    var dctx = dots.getContext('2d');
+    if (dots.width !== video.videoWidth) { dots.width = video.videoWidth; dots.height = video.videoHeight; }
+    dctx.clearRect(0, 0, dots.width, dots.height);
+    var lm = res.multiHandLandmarks && res.multiHandLandmarks[0];
+    if (!lm) { palmPrev = null; zoomTarget = 1; return; }
+    dctx.fillStyle = 'rgba(233,201,140,.9)';
+    for (var i = 0; i < lm.length; i++) {
+      dctx.beginPath();
+      dctx.arc(lm[i].x * dots.width, lm[i].y * dots.height, 3, 0, Math.PI * 2);
+      dctx.fill();
+    }
+    var palm = lm[9]; /* 中指根部近似掌心 */
+    if (palmPrev) {
+      var dx = (palm.x - palmPrev.x), dy = (palm.y - palmPrev.y);
+      if (Math.abs(dx) > 0.0015) rotY -= dx * 160; /* 镜像预览，同向 */
+      if (Math.abs(dy) > 0.0015) rotX = Math.max(-55, Math.min(55, rotX + dy * 120));
+      lastInput = performance.now();
+    }
+    palmPrev = { x: palm.x, y: palm.y };
+    var pinch = Math.hypot(lm[4].x - lm[8].x, lm[4].y - lm[8].y);
+    zoomTarget = pinch < 0.045 ? 1.18 : 1;
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && gestureOn) stopGesture('手势关了。用手指拨一拨球也一样。');
+  });
+})();
+</script>
+</body>
+</html>
